@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700; }
+  .btn-primary { @apply bg-sky-700 text-white hover:bg-sky-800; }
+  .btn-ghost { @apply border border-slate-300 bg-white hover:bg-slate-100; }
+  .btn-danger { @apply border border-red-300 bg-white text-red-700 hover:bg-red-50; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm placeholder:text-slate-400 focus:border-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-700; }
+  .card { @apply rounded-xl border border-slate-200 bg-white; }
+}
+
+
+html.dark { color-scheme: dark; background: #0f172a; color: #e2e8f0; }
+html.dark body { background: #0f172a; color: #e2e8f0; }
+html.dark .bg-white { background-color: #0f172a; }
+html.dark .bg-slate-50 { background-color: #1e293b; }
+html.dark .bg-slate-100 { background-color: #334155; }
+html.dark .bg-sky-50 { background-color: #082f49; }
+html.dark .bg-sky-100 { background-color: #164e63; }
+html.dark .bg-amber-50 { background-color: #451a03; }
+html.dark .border-slate-200, html.dark .border-slate-300 { border-color: #334155; }
+html.dark .text-slate-900 { color: #f8fafc; }
+html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1; }
+html.dark .text-slate-500 { color: #94a3b8; }
+html.dark .text-sky-900, html.dark .text-sky-800 { color: #bae6fd; }
+html.dark .card { border-color: #334155; background-color: #1e293b; }
+html.dark .input { border-color: #475569; background-color: #1e293b; color: #f8fafc; }
+html.dark .input::placeholder { color: #94a3b8; }
+html.dark .btn-ghost { border-color: #475569; background-color: #1e293b; color: #e2e8f0; }
+html.dark .btn-ghost:hover { background-color: #334155; }
+html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+html.dark .hover\:bg-slate-50:hover { background-color: #334155; }
+
+@media (max-width: 640px) {
+  .btn { min-height: 44px; }
+  .input { min-height: 44px; }
+}
+
+html.dark .bg-red-50 { background-color: #450a0a; }
+html.dark .bg-emerald-50 { background-color: #052e16; }
+html.dark .text-emerald-700, html.dark .text-emerald-800 { color: #86efac; }
+html.dark .text-red-600, html.dark .text-red-700 { color: #fca5a5; }

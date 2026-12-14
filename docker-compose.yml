@@ -1,0 +1,50 @@
+# Host ports: frontend 5176, backend 8030, triage service 8031
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cliniccare}
+      MYSQL_USER: ${MYSQL_USER:-cliniccare}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cliniccarepass}
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-rootpass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  triage:
+    build: ./triage_service
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-5-5}
+      AI_SERVICE_KEY: ${AI_SERVICE_KEY:-change-me-shared-secret}
+    ports: ["8031:8001"]
+
+  backend:
+    build: ./backend
+    command: sh -c "python manage.py migrate && python manage.py seed_demo && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DB_ENGINE: mysql
+      DB_NAME: ${MYSQL_DATABASE:-cliniccare}
+      DB_USER: ${MYSQL_USER:-cliniccare}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-cliniccarepass}
+      DB_HOST: db
+      SECRET_KEY: ${SECRET_KEY:-change-me-django-secret}
+      AI_SERVICE_URL: http://triage:8001
+      AI_SERVICE_KEY: ${AI_SERVICE_KEY:-change-me-shared-secret}
+    depends_on:
+      db: {condition: service_healthy}
+      triage: {condition: service_started}
+    ports: ["8030:8000"]
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    depends_on: [backend]
+    ports: ["5176:5173"]
+
+volumes:
+  dbdata:

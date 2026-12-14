@@ -1,0 +1,57 @@
+envVarGroups:
+  - name: cliniccare-service-secrets
+    envVars:
+      - key: AI_SERVICE_KEY
+        generateValue: true
+
+services:
+  - type: web
+    name: cliniccare-api
+    runtime: docker
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: /bin/sh -c "python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
+    healthCheckPath: /api/doctors/
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: DB_ENGINE
+        value: mysql
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: AI_SERVICE_HOSTPORT
+        fromService:
+          type: pserv
+          name: cliniccare-triage
+          property: hostport
+      - fromGroup: cliniccare-service-secrets
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  - type: pserv
+    name: cliniccare-triage
+    runtime: docker
+    region: singapore
+    dockerfilePath: ./triage_service/Dockerfile
+    dockerContext: ./triage_service
+    envVars:
+      - fromGroup: cliniccare-service-secrets
+      - key: AI_MODEL
+        value: claude-sonnet-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false
