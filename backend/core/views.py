@@ -3,6 +3,7 @@ from datetime import date as date_cls
 from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Avg, Count, F, Q, Sum
+from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, mixins, viewsets
 from rest_framework.authentication import BaseAuthentication
@@ -72,11 +73,20 @@ class DoctorViewSet(viewsets.ReadOnlyModelViewSet):
         if self.action != "list":
             return qs
         p = self.request.query_params
-        if p.get("q"):
-            q = p["q"]
-            qs = qs.filter(Q(user__first_name__icontains=q) | Q(user__last_name__icontains=q)
-                           | Q(user__username__icontains=q) | Q(specialization__icontains=q)
-                           | Q(city__icontains=q) | Q(clinic_address__icontains=q))
+        if p.get("q", "").strip():
+            q = p["q"].strip().lower()
+            qs = qs.alias(
+                search_first_name=Lower("user__first_name"),
+                search_last_name=Lower("user__last_name"),
+                search_username=Lower("user__username"),
+                search_specialization=Lower("specialization"),
+                search_city=Lower("city"),
+                search_clinic_address=Lower("clinic_address"),
+            ).filter(
+                Q(search_first_name__contains=q) | Q(search_last_name__contains=q)
+                | Q(search_username__contains=q) | Q(search_specialization__contains=q)
+                | Q(search_city__contains=q) | Q(search_clinic_address__contains=q)
+            )
         if p.get("specialization"):
             qs = qs.filter(specialization__iexact=p["specialization"])
         if p.get("city"):

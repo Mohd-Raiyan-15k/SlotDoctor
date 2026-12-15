@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 venv/
 .venv/
 __pycache__/
@@ -6,4 +8,5 @@ __pycache__/
 db.sqlite3
 node_modules/
 dist/
+staticfiles/
 .vscode/
