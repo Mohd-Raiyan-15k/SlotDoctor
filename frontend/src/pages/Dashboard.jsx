@@ -19,8 +19,8 @@ export default function Dashboard() {
     ["Patients", stats.patients], ["Earnings", `Rs. ${stats.earnings}`]];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold">Doctor dashboard</h1>
+    <div className="mx-auto max-w-5xl px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">Doctor dashboard</h1>
       {(!stats.profile_complete || !stats.has_availability) && (
         <div role="alert" className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
           <p className="font-semibold">Patients cannot find you yet.</p>
@@ -31,7 +31,7 @@ export default function Dashboard() {
         </div>
       )}
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
-        {cards.map(([l, v]) => <div key={l} className="card p-4"><p className="text-xs text-slate-500">{l}</p><p className="text-2xl font-extrabold">{v}</p></div>)}
+        {cards.map(([l, v]) => <div key={l} className="card min-w-0 p-3 sm:p-4"><p className="text-xs text-slate-500">{l}</p><p className="break-words text-xl font-extrabold sm:text-2xl">{v}</p></div>)}
       </div>
       <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-xl font-extrabold">Today's appointments</h2>

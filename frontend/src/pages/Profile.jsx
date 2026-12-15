@@ -34,9 +34,9 @@ export default function Profile() {
   const field = (label, el) => <label className="block text-sm font-semibold">{label}<div className="mt-1 font-normal">{el}</div></label>;
 
   return (
-    <form onSubmit={save} className="mx-auto max-w-2xl space-y-6 px-4 py-8">
-      <h1 className="text-3xl font-extrabold">Profile</h1>
-      <section className="card grid gap-3 p-5 sm:grid-cols-2">
+    <form onSubmit={save} className="mx-auto max-w-2xl space-y-6 px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">Profile</h1>
+      <section className="card grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5">
         <h2 className="font-extrabold sm:col-span-2">Account</h2>
         {field("Full name", <input className="input" value={me.full_name} onChange={m("full_name")} required />)}
         {field("Email", <input className="input" type="email" value={me.email} onChange={m("email")} required />)}
@@ -46,7 +46,7 @@ export default function Profile() {
       </section>
 
       {isDoctor && doc && (
-        <section className="card grid gap-3 p-5 sm:grid-cols-2">
+        <section className="card grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5">
           <h2 className="font-extrabold sm:col-span-2">Doctor profile (shown to patients)</h2>
           {field("Specialization *", <><input className="input" list="specs" value={doc.specialization} onChange={d("specialization")} required /><datalist id="specs">{SPECIALIZATIONS.map((s) => <option key={s} value={s} />)}</datalist></>)}
           {field("Qualification", <input className="input" value={doc.qualification} onChange={d("qualification")} placeholder="MBBS, MD" />)}

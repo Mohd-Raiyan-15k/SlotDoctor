@@ -24,33 +24,33 @@ export default function AppointmentCard({ a, role, onChange }) {
   const close = () => { setModal(null); setError(""); };
 
   return (
-    <article className="card flex flex-col gap-3 p-3 sm:flex-row sm:gap-4 sm:p-4">
-      <div className="flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-50 text-sky-900 sm:h-16 sm:w-16 sm:flex-col sm:gap-0">
+    <article className="card p-4 sm:flex sm:items-start sm:gap-4">
+      <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-sky-50 text-sky-900 sm:h-16 sm:w-16">
         <span className="text-xs font-semibold uppercase">{d.toLocaleDateString("en-IN", { month: "short" })}</span>
-        <span className="text-2xl font-extrabold leading-none">{d.getDate()}</span>
+        <span className="text-xl font-extrabold leading-none sm:text-2xl">{d.getDate()}</span>
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-extrabold">{isDoctor ? a.patient_name : `Dr. ${a.doctor_name}`}</h3>
-          <span className={`rounded px-2 py-0.5 text-xs font-semibold capitalize ${STATUS_STYLE[a.status]}`}>{a.status}</span>
+      <div className="mt-3 min-w-0 sm:mt-0 sm:flex-1">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <h3 className="min-w-0 break-words font-extrabold leading-snug">{isDoctor ? a.patient_name : `Dr. ${a.doctor_name}`}</h3>
+          <span className={`shrink-0 rounded px-2 py-1 text-xs font-semibold capitalize ${STATUS_STYLE[a.status]}`}>{a.status}</span>
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="mt-1 break-words text-sm text-slate-600">
           {fmtDate(a.date)}, {fmtTime(a.start_time)} to {fmtTime(a.end_time)}
           {!isDoctor && <> - {a.specialization}</>}
         </p>
         {isDoctor && a.patient_phone && <p className="text-sm text-slate-600">Phone: {a.patient_phone}</p>}
-        {!isDoctor && a.clinic_address && <p className="text-sm text-slate-500">{a.clinic_address}</p>}
-        <p className="mt-1 text-sm"><span className="font-semibold">Reason:</span> {a.reason}</p>
-        {a.notes && <p className="mt-1 rounded-md bg-emerald-50 p-2 text-sm"><span className="font-semibold">Doctor's notes:</span> {a.notes}</p>}
+        {!isDoctor && a.clinic_address && <p className="break-words text-sm text-slate-500">{a.clinic_address}</p>}
+        <p className="mt-2 break-words text-sm"><span className="font-semibold">Reason:</span> {a.reason}</p>
+        {a.notes && <p className="mt-2 break-words rounded-md bg-emerald-50 p-3 text-sm"><span className="font-semibold">Doctor's notes:</span> {a.notes}</p>}
         {a.status === "cancelled" && <p className="mt-1 text-xs text-slate-500">Cancelled by {a.cancelled_by}</p>}
-        {a.review && <p className="mt-1 text-sm text-amber-600">{"★".repeat(a.review.rating)}<span className="text-slate-600"> {a.review.comment}</span></p>}
+        {a.review && <p className="mt-2 break-words text-sm text-amber-600">{"★".repeat(a.review.rating)}<span className="text-slate-600"> {a.review.comment}</span></p>}
 
-        <div className="mt-3 flex flex-wrap gap-2">
-          {a.can_complete && <button className="btn btn-primary py-1.5" onClick={() => setModal("complete")}>Mark completed</button>}
-          {a.can_review && <button className="btn btn-primary py-1.5" onClick={() => setModal("review")}>Rate this visit</button>}
-          {!isDoctor && a.can_cancel && <button className="btn btn-ghost py-1.5" onClick={() => { setPick(null); setModal("reschedule"); }}>Reschedule</button>}
-          {a.can_cancel && <button className="btn btn-danger py-1.5" onClick={() => setModal("cancel")}>Cancel</button>}
-          {!isDoctor && <Link to={`/doctors/${a.doctor}`} className="btn btn-ghost py-1.5">View doctor</Link>}
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          {a.can_complete && <button className="btn btn-primary w-full sm:w-auto sm:py-1.5" onClick={() => setModal("complete")}>Mark completed</button>}
+          {a.can_review && <button className="btn btn-primary w-full sm:w-auto sm:py-1.5" onClick={() => setModal("review")}>Rate this visit</button>}
+          {!isDoctor && a.can_cancel && <button className="btn btn-ghost w-full sm:w-auto sm:py-1.5" onClick={() => { setPick(null); setModal("reschedule"); }}>Reschedule</button>}
+          {a.can_cancel && <button className="btn btn-danger w-full sm:w-auto sm:py-1.5" onClick={() => setModal("cancel")}>Cancel</button>}
+          {!isDoctor && <Link to={`/doctors/${a.doctor}`} className="btn btn-ghost w-full sm:w-auto sm:py-1.5">View doctor</Link>}
         </div>
       </div>
 

@@ -74,7 +74,7 @@ export default function Landing() {
             <h2 className="text-2xl font-extrabold">Top rated doctors</h2>
             <Link to="/doctors" className="text-sm font-semibold text-sky-800 underline">See all doctors</Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-3" aria-busy={topLoading}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3" aria-busy={topLoading}>
             {topLoading
               ? Array.from({ length: 3 }, (_, i) => <DoctorCardSkeleton key={i} />)
               : top.map((d) => <DoctorCard key={d.id} d={d} />)}
@@ -84,7 +84,7 @@ export default function Landing() {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-2xl font-extrabold">How it works</h2>
-        <ol className="mt-4 grid gap-4 md:grid-cols-3">
+        <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map(([t, d], i) => (
             <li key={t} className="card p-5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-700 font-extrabold text-white">{i + 1}</span>

@@ -19,15 +19,15 @@ export default function Appointments() {
   useEffect(() => { setList(null); setError(""); load(); }, [load]);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold">{user.role === "doctor" ? "Patient appointments" : "My appointments"}</h1>
-      <div className="mt-4 flex gap-1 overflow-x-auto border-b border-slate-200" role="tablist">
+    <div className="mx-auto max-w-3xl px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">{user.role === "doctor" ? "Patient appointments" : "My appointments"}</h1>
+      <div className="mt-5 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Appointment status">
         {TABS.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-semibold sm:px-4 ${tab === k ? "border-sky-700 text-sky-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}>{l}</button>
+            className={`min-h-[44px] min-w-0 rounded-lg px-2 py-2.5 text-xs font-semibold transition sm:text-sm ${tab === k ? "bg-white text-sky-800 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{l}</button>
         ))}
       </div>
-      <div className="mt-5 space-y-3">
+      <div className="mt-4 space-y-3 sm:mt-5 sm:space-y-4">
         <ErrorBox>{error}</ErrorBox>
         {!list && !error && <Spinner />}
         {list?.length === 0 && (

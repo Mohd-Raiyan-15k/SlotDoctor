@@ -40,7 +40,7 @@ export default function Auth({ mode, requiredRole }) {
         {isLogin && requiredRole === "doctor" && <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900">This sign-in is for doctor accounts created by a ClinicCare superuser.</p>}
         {!isLogin && <label className="block text-sm font-semibold">Full name<input className="input mt-1 font-normal" value={f.full_name} onChange={set("full_name")} required /></label>}
         {!isLogin && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block text-sm font-semibold">Email<input className="input mt-1 font-normal" type="email" value={f.email} onChange={set("email")} required /></label>
             <label className="block text-sm font-semibold">Phone<input className="input mt-1 font-normal" type="tel" value={f.phone} onChange={set("phone")} /></label>
           </div>

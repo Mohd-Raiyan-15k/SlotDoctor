@@ -25,17 +25,17 @@ export default function Schedule() {
   const remove = async (path) => { await api(path, { method: "DELETE" }); load(); };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
+    <div className="mx-auto max-w-4xl space-y-6 px-3 py-6 sm:space-y-8 sm:px-4 sm:py-8">
       <div>
-        <h1 className="text-3xl font-extrabold">Schedule</h1>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">Schedule</h1>
         <p className="text-sm text-slate-600">Set your weekly working hours. Patients can book slots inside these hours, in blocks of your visit length.</p>
       </div>
       <ErrorBox>{error}</ErrorBox>
       {note && <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">{note}</p>}
 
-      <section className="card p-5">
+      <section className="card p-4 sm:p-5">
         <h2 className="font-extrabold">Weekly working hours</h2>
-        <form className="mt-3 grid gap-3 sm:grid-cols-[minmax(140px,1fr)_minmax(140px,1fr)_minmax(140px,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); submit("/doctor/availability/", h); }}>
+        <form className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(140px,1fr)_minmax(140px,1fr)_minmax(140px,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); submit("/doctor/availability/", h); }}>
           <label className="text-sm font-semibold">Day
             <select className="input mt-1 font-normal" value={h.weekday} onChange={(e) => setH({ ...h, weekday: Number(e.target.value) })}>
               {WEEKDAYS.map((n, i) => <option key={n} value={i}>{n}</option>)}
@@ -63,9 +63,9 @@ export default function Schedule() {
         </ul>
       </section>
 
-      <section className="card p-5">
+      <section className="card p-4 sm:p-5">
         <h2 className="font-extrabold">Days off</h2>
-        <form className="mt-3 grid gap-3 sm:grid-cols-[180px_minmax(0,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); submit("/doctor/time-off/", o, (r) => {
+        <form className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[180px_minmax(0,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); submit("/doctor/time-off/", o, (r) => {
           setO({ date: "", reason: "" });
           if (r.booked_count) setNote(`${r.booked_count} appointment(s) are already booked on that day. Cancel them from the Appointments page so patients are informed.`);
         }); }}>

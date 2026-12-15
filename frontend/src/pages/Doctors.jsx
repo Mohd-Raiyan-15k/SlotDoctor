@@ -30,9 +30,9 @@ export default function Doctors() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold">Find a doctor</h1>
-      <form onSubmit={(e) => { e.preventDefault(); update(form); }} className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1.2fr_auto]">
+    <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">Find a doctor</h1>
+      <form onSubmit={(e) => { e.preventDefault(); update(form); }} className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1.2fr_auto]">
         <input className="input" placeholder="Doctor, specialty or area" value={form.q} onChange={(e) => setForm({ ...form, q: e.target.value })} aria-label="Search" />
         <input className="input" placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} aria-label="City" />
         <select className="input" value={get("specialization")} onChange={(e) => update({ ...form, specialization: e.target.value })} aria-label="Specialization">
@@ -54,7 +54,7 @@ export default function Doctors() {
       {data && data.results.length > 0 && (
         <>
           <p className="mb-3 text-sm text-slate-600">{data.count} doctor{data.count > 1 ? "s" : ""} found</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.results.map((d) => <DoctorCard key={d.id} d={d} />)}</div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.results.map((d) => <DoctorCard key={d.id} d={d} />)}</div>
           <div className="mt-6 flex items-center justify-center gap-3">
             <button className="btn btn-ghost" disabled={!data.previous} onClick={() => setSp({ ...Object.fromEntries(sp), page: page - 1 })}>Previous</button>
             <span className="text-sm text-slate-600">Page {page}</span>

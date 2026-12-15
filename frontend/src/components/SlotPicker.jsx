@@ -17,13 +17,13 @@ export default function SlotPicker({ doctorId, value, onChange }) {
 
   const open = slots?.filter((s) => s.available).length;
   return (
-    <div>
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label="Choose a date">
+    <div className="w-full min-w-0">
+      <div className="-mx-1 flex w-full min-w-0 max-w-full snap-x gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2" role="listbox" aria-label="Choose a date">
         {days.map((d) => {
           const key = iso(d), active = key === date;
           return (
             <button key={key} role="option" aria-selected={active} onClick={() => { setDate(key); onChange({ date: key, start: null }); }}
-              className={`w-16 shrink-0 rounded-lg border px-2 py-2 text-center ${active ? "border-sky-700 bg-sky-700 text-white" : "border-slate-300 bg-white hover:bg-slate-100"}`}>
+              className={`w-16 shrink-0 snap-start rounded-lg border px-2 py-2 text-center ${active ? "border-sky-700 bg-sky-700 text-white" : "border-slate-300 bg-white hover:bg-slate-100"}`}>
               <span className="block text-xs">{d.toLocaleDateString("en-IN", { weekday: "short" })}</span>
               <span className="block text-lg font-extrabold leading-tight">{d.getDate()}</span>
               <span className="block text-xs">{d.toLocaleDateString("en-IN", { month: "short" })}</span>

@@ -35,9 +35,9 @@ export default function DoctorDetail() {
   const byDay = WEEKDAYS.map((n, i) => [n, doc.availability.filter((a) => a.weekday === i)]).filter(([, r]) => r.length);
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[1fr_420px]">
-      <div className="space-y-6">
-        <section className="card p-5">
+    <div className="mx-auto grid w-full min-w-0 max-w-6xl grid-cols-1 gap-5 px-3 py-6 sm:gap-6 sm:px-4 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+      <div className="min-w-0 space-y-6">
+        <section className="card p-4 sm:p-5">
           <div className="flex items-start gap-3 sm:gap-4">
             <Avatar name={doc.full_name} size="h-20 w-20 text-2xl" />
             <div className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ export default function DoctorDetail() {
               <div className="mt-1"><Stars value={doc.rating_avg} count={doc.rating_count} /></div>
             </div>
           </div>
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+          <dl className="mt-4 grid grid-cols-1 gap-2 text-center text-sm sm:grid-cols-3 sm:gap-3">
             <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Experience</dt><dd className="font-extrabold">{doc.experience_years} yrs</dd></div>
             <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Fee</dt><dd className="font-extrabold">Rs. {doc.fee}</dd></div>
             <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Visit length</dt><dd className="font-extrabold">{doc.slot_minutes} min</dd></div>
@@ -56,7 +56,7 @@ export default function DoctorDetail() {
           <p className="mt-3 text-sm text-slate-600"><span className="font-semibold">Clinic:</span> {doc.clinic_address}{doc.city && `, ${doc.city}`}</p>
         </section>
 
-        <section className="card p-5">
+        <section className="card p-4 sm:p-5">
           <h2 className="font-extrabold">Weekly schedule</h2>
           {byDay.length === 0 ? <p className="mt-2 text-sm text-slate-600">No working hours published yet.</p> : (
             <ul className="mt-2 divide-y divide-slate-100 text-sm">
@@ -65,7 +65,7 @@ export default function DoctorDetail() {
           )}
         </section>
 
-        <section className="card p-5">
+        <section className="card p-4 sm:p-5">
           <h2 className="font-extrabold">Patient reviews</h2>
           {doc.reviews.length === 0 ? <p className="mt-2 text-sm text-slate-600">No reviews yet.</p> : (
             <ul className="mt-2 space-y-3">
@@ -78,8 +78,8 @@ export default function DoctorDetail() {
         </section>
       </div>
 
-      <aside className="order-first lg:sticky lg:top-20 lg:order-none lg:self-start">
-        <div className="card p-5">
+      <aside className="order-first min-w-0 lg:sticky lg:top-20 lg:order-none lg:self-start">
+        <div className="card min-w-0 p-4 sm:p-5">
           {booked ? (
             <div role="status">
               <p className="text-lg font-extrabold text-emerald-700">Appointment confirmed</p>
