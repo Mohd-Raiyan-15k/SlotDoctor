@@ -8,15 +8,43 @@ const STEPS = [["Find a doctor", "Search by name, specialty or city and compare 
   ["Pick a time", "See real-time open slots for the next 30 days and choose what suits you."],
   ["Get confirmed", "Receive an email confirmation. Reschedule or cancel anytime from your account."]];
 
+function DoctorCardSkeleton() {
+  return (
+    <article aria-hidden="true" className="card animate-pulse p-4">
+      <div className="flex gap-3">
+        <div className="h-12 w-12 shrink-0 rounded-full bg-slate-200" />
+        <div className="min-w-0 flex-1 space-y-2 pt-1">
+          <div className="h-4 w-2/3 rounded bg-slate-200" />
+          <div className="h-3 w-1/2 rounded bg-slate-200" />
+          <div className="h-3 w-1/3 rounded bg-slate-200" />
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+        <div className="h-3 w-24 rounded bg-slate-200" />
+        <div className="h-3 w-16 rounded bg-slate-200" />
+        <div className="h-3 w-20 rounded bg-slate-200" />
+      </div>
+      <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="h-4 w-20 rounded bg-slate-200" />
+        <div className="h-10 w-full rounded-lg bg-slate-200 sm:w-40" />
+      </div>
+    </article>
+  );
+}
+
 export default function Landing() {
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const [specs, setSpecs] = useState([]);
   const [top, setTop] = useState([]);
+  const [topLoading, setTopLoading] = useState(true);
 
   useEffect(() => {
     api("/doctors/specializations/").then(setSpecs).catch(() => {});
-    api("/doctors/").then((r) => setTop(r.results.slice(0, 3))).catch(() => {});
+    api("/doctors/")
+      .then((r) => setTop(Array.isArray(r?.results) ? r.results.slice(0, 3) : []))
+      .catch(() => setTop([]))
+      .finally(() => setTopLoading(false));
   }, []);
 
   return (
@@ -40,13 +68,17 @@ export default function Landing() {
       <section className="mx-auto max-w-6xl px-4 pt-6"><Triage /></section>
 
 
-      {top.length > 0 && (
+      {(topLoading || top.length > 0) && (
         <section className="mx-auto max-w-6xl px-4 pb-12">
           <div className="mb-4 flex items-end justify-between">
             <h2 className="text-2xl font-extrabold">Top rated doctors</h2>
             <Link to="/doctors" className="text-sm font-semibold text-sky-800 underline">See all doctors</Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">{top.map((d) => <DoctorCard key={d.id} d={d} />)}</div>
+          <div className="grid gap-4 md:grid-cols-3" aria-busy={topLoading}>
+            {topLoading
+              ? Array.from({ length: 3 }, (_, i) => <DoctorCardSkeleton key={i} />)
+              : top.map((d) => <DoctorCard key={d.id} d={d} />)}
+          </div>
         </section>
       )}
 
