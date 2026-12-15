@@ -16,7 +16,12 @@ if not SECRET_KEY:
     else:
         from django.core.exceptions import ImproperlyConfigured
         raise ImproperlyConfigured("Set SECRET_KEY when DEBUG is disabled.")
-ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "*" if DEBUG else "").split(",") if host.strip()]
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1"
+).split(",")
+
+ALLOWED_HOSTS = [host.strip() for host in ALLOWED_HOSTS if host.strip()]
 if not ALLOWED_HOSTS:
     from django.core.exceptions import ImproperlyConfigured
     raise ImproperlyConfigured("Set ALLOWED_HOSTS when DEBUG is disabled.")
