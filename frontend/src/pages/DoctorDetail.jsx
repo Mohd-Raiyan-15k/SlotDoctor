@@ -47,10 +47,10 @@ export default function DoctorDetail() {
               <div className="mt-1"><Stars value={doc.rating_avg} count={doc.rating_count} /></div>
             </div>
           </div>
-          <dl className="mt-4 grid grid-cols-1 gap-2 text-center text-sm sm:grid-cols-3 sm:gap-3">
-            <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Experience</dt><dd className="font-extrabold">{doc.experience_years} yrs</dd></div>
-            <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Fee</dt><dd className="font-extrabold">Rs. {doc.fee}</dd></div>
-            <div className="rounded-lg bg-slate-50 p-3"><dt className="text-slate-500">Visit length</dt><dd className="font-extrabold">{doc.slot_minutes} min</dd></div>
+          <dl className="mt-4 grid grid-cols-3 gap-2 text-center text-xs sm:gap-3 sm:text-sm">
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2 sm:p-3"><dt className="leading-tight text-slate-500">Experience</dt><dd className="mt-1 break-words text-sm font-extrabold sm:text-base">{doc.experience_years} yrs</dd></div>
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2 sm:p-3"><dt className="leading-tight text-slate-500">Fee</dt><dd className="mt-1 break-words text-sm font-extrabold sm:text-base">Rs. {doc.fee}</dd></div>
+            <div className="min-w-0 rounded-lg bg-slate-50 p-2 sm:p-3"><dt className="leading-tight text-slate-500">Visit length</dt><dd className="mt-1 break-words text-sm font-extrabold sm:text-base">{doc.slot_minutes} min</dd></div>
           </dl>
           {doc.bio && <p className="mt-4 text-sm leading-relaxed text-slate-700">{doc.bio}</p>}
           <p className="mt-3 text-sm text-slate-600"><span className="font-semibold">Clinic:</span> {doc.clinic_address}{doc.city && `, ${doc.city}`}</p>

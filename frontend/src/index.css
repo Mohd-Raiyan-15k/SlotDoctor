@@ -13,10 +13,11 @@
 
 
 html.dark { color-scheme: dark; background: #0f172a; color: #e2e8f0; }
-html.dark body { background: #0f172a; color: #e2e8f0; }
-html.dark .bg-white { background-color: #0f172a; }
-html.dark .bg-slate-50 { background-color: #1e293b; }
-html.dark .bg-slate-100 { background-color: #334155; }
+html.dark body { min-height: 100vh; background: #0b1220; color: #e2e8f0; }
+html.dark #root { min-height: 100vh; background: #0b1220; }
+html.dark .bg-white { background-color: #111c2d; }
+html.dark .bg-slate-50 { background-color: #162235; }
+html.dark .bg-slate-100 { background-color: #263449; }
 html.dark .bg-sky-50 { background-color: #082f49; }
 html.dark .bg-sky-100 { background-color: #164e63; }
 html.dark .bg-amber-50 { background-color: #451a03; }
@@ -25,7 +26,7 @@ html.dark .text-slate-900 { color: #f8fafc; }
 html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1; }
 html.dark .text-slate-500 { color: #94a3b8; }
 html.dark .text-sky-900, html.dark .text-sky-800 { color: #bae6fd; }
-html.dark .card { border-color: #334155; background-color: #1e293b; }
+html.dark .card { border-color: #334155; background-color: #162235; }
 html.dark .input { border-color: #475569; background-color: #1e293b; color: #f8fafc; }
 html.dark .input::placeholder { color: #94a3b8; }
 html.dark .btn-ghost { border-color: #475569; background-color: #1e293b; color: #e2e8f0; }
