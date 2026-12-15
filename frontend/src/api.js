@@ -18,10 +18,19 @@ export async function api(path, { method = "GET", body } = {}) {
     tokenStore.clear();
     window.location.assign("/login");
   }
-  const data = res.status === 204 ? null : await res.json().catch(() => null);
+  const contentType = res.headers.get("content-type") || "";
+  const data = res.status === 204 || !contentType.includes("application/json")
+    ? null
+    : await res.json().catch(() => null);
   if (!res.ok) {
     const msg = data && (data.detail || Object.values(data).flat().join(" "));
     throw new Error(msg || `Request failed (${res.status})`);
+  }
+  if (res.status !== 204 && !contentType.includes("application/json")) {
+    throw new Error("The API returned a web page instead of JSON. Set VITE_API_BASE to your backend URL ending in /api, then redeploy.");
+  }
+  if (res.status !== 204 && data === null) {
+    throw new Error("The API returned invalid JSON. Check the backend response and try again.");
   }
   return data;
 }
