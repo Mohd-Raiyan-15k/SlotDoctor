@@ -39,6 +39,17 @@ export default function Landing() {
 
       <section className="mx-auto max-w-6xl px-4 pt-6"><Triage /></section>
 
+
+      {top.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pb-12">
+          <div className="mb-4 flex items-end justify-between">
+            <h2 className="text-2xl font-extrabold">Top rated doctors</h2>
+            <Link to="/doctors" className="text-sm font-semibold text-sky-800 underline">See all doctors</Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">{top.map((d) => <DoctorCard key={d.id} d={d} />)}</div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-2xl font-extrabold">How it works</h2>
         <ol className="mt-4 grid gap-4 md:grid-cols-3">
@@ -51,16 +62,6 @@ export default function Landing() {
           ))}
         </ol>
       </section>
-
-      {top.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pb-12">
-          <div className="mb-4 flex items-end justify-between">
-            <h2 className="text-2xl font-extrabold">Top rated doctors</h2>
-            <Link to="/doctors" className="text-sm font-semibold text-sky-800 underline">See all doctors</Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">{top.map((d) => <DoctorCard key={d.id} d={d} />)}</div>
-        </section>
-      )}
     </div>
   );
 }
