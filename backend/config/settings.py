@@ -55,17 +55,41 @@ TEMPLATES = [{
 
 if os.getenv("DB_ENGINE") == "mysql":
     DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'NAME': 'cliniccare',
-            'USER': 'root',
-            'PASSWORD': 'Raiyan@100',
-            'HOST': '127.0.0.1',
-            'PORT': '3306',
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.getenv("DB_NAME", "cliniccare"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": os.getenv("DB_HOST"),
+            "PORT": os.getenv("DB_PORT", "4000"),
+            "OPTIONS": {
+                "ssl": {
+                    "ca": str(BASE_DIR / "certs" / "ca.pem")
+                }
+            },
         }
     }
 else:
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
+
+# if os.getenv("DB_ENGINE") == "mysql":
+#     DATABASES = {
+#         'default': {
+#             'ENGINE': 'django.db.backends.mysql',
+#             'NAME': 'cliniccare',
+#             'USER': 'root',
+#             'PASSWORD': 'Raiyan@100',
+#             'HOST': '127.0.0.1',
+#             'PORT': '3306',
+#         }
+#     }
+# else:
+#     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 
 AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"}]
 LANGUAGE_CODE = "en-us"
